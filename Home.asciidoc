@@ -4,8 +4,11 @@
 Automation Overview:
 
 **jsd process** is responsible for the JET API. The JET API provides the ability for 3rd party vendors to create compatible applications that utilise the JET API. Makes writing API for Routing Protocols Daemon / Interfaces Daemon / Firewall Daemon easier and consistent. 
+
 **mgd process** is the management process. The XML API and YANG run on top of this process. NETCONF, REST API, CLI, and Python/SLAX on-box run on top XML API. NETCONF also runs on top of YANG. 
+
 Ansible & Salt are automation tools that run on top of Python, PyEZ. 
+
 Puppet & Chef are automation tolls that run on top of Ruby and RubyEZ. These both require Agents to be configured on the remote devices. 
 
 **XML ** Request:
