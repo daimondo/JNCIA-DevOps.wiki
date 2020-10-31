@@ -5,15 +5,15 @@
 
 ## **XML & Xpath**
 
-##**XML API & NETCONF**
+## **XML API & NETCONF**
 
 ## **JSON & YAML**
 
-##**Ansible**
+## **Ansible**
 
-##**Python**
+## **Python**
 
-##**Junos PyEZ**
+## **Junos PyEZ**
 
 ## **Junos REST API**
 
