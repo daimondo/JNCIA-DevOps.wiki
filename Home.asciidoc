@@ -8,20 +8,20 @@ Automation Overview:
 Ansible & Salt are automation tools that run on top of Python, PyEZ. 
 Puppet & Chef are automation tolls that run on top of Ruby and RubyEZ. These both require Agents to be configured on the remote devices. 
 
-**XML **Request:
-<rpc>
+**XML ** Request:
+"<rpc>
      <get-software-information>
      </get-software-information>
-</rpc>
+</rpc>"
 
 Response:
-<rpc-reply>
+"<rpc-reply>
           <software-information>
              ...
              <junos-version>18.1R1.9</junos-version>
              ...
           </software-information>
-</rpc-reply>
+</rpc-reply>"
 
 **REST API** Request:
 curl http://192.168.1.1:3000/rpc/get-software-information -u "admin:admin123" -H "Content-Type: application/xml" -H "Accept: application/xml"
