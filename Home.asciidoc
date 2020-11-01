@@ -31,7 +31,102 @@ curl http://192.168.1.1:3000/rpc/get-software-information -u "admin:admin123" -H
 
 
 
-## **XML & Xpath**
+## **XML & XPath**
+<name>Introduction to Junos</name>
+opening tag                closing tag
+
+<name></name>  can also be shown as   <name/>
+
+**Example**
+"<course>
+     <name>intro to Junos</name>
+     <section>
+        <name>Overview of the Course</name>
+     </section>
+     <section>
+        <name>Junos OS</name>
+       <subsection>
+          <name>Junos CLI</name>
+       </subsection>
+     </section>
+</course>"
+
+xmlns: XML Namespace. Can be defined at start, all sections then belong to the namespace.
+More than one namespace is possible.
+
+<cource xlmns="http://xml.example.com/CBT"
+        xlmns:graphics="http://xml.com/GRAPHICS">
+   <name> Intro to Junos</name>
+   <section>
+      <name>Overview of the course</name>
+      <graphics:image>image1.png</graphics:image>
+   </section>
+</course>
+
+XML Schema Definition - An XSD file defines the elements allowed in an XML document and its hierarchy. 
+Ensures everyone is working with a standard set of tags to communicate information.
+The XSD file itself uses XML format.
+
+<xs:element name>"device-name" type="xs:string" />
+<xs:element name>"interface-count" type="xs:integer" />
+
+
+CLI commands - CLI communicates with Junos Infrastructure using XML API. Use "| display xml rpc" to see the translation.
+Example:
+show route active-path
+=
+<get-route-information>
+   <active-path/>
+</get-route-information>
+
+CLI translates the rpc-reply from XML into human readable format. To see the XML response use "|display xml" after command.
+
+XML Nodes:
+**<version>18.1R1.9</version>**    - This is called an Element Node
+<version>**18.1R1.9**</version>    - this is a Text Node, inside the Element Node
+<configuration **junos:commit-seconds="123456"** junos:commit-localtime="2020-11-01 20:00:00 UTC">  - Attribute Node, inside the opening tag
+A Document Node is an XML scheme for a single conf doc.
+
+Element Nodes can be nested. Is a child Node of the Document Node.
+
+XPath Axes
+-Ancestor
+-Parent
+-Self
+-Sibling-Child-Descendant
+
+Operators
+-Logical: AND, OR
+-Comparison: =, !=, <, >
+-Numerical: +,-,*
+
+XPath syntax allows selection of different types of nodes:
+/configuration/system/root-authentication/encrypted-password
+Each bit refers to a Element Node in an XML schema. Very similar to how to navigate to a file in Linux, absolute path from root or relative path from current Element Node. Can also use .. to go up a level.
+
+If there are more than one Element Node matching the XPath then it is possible to use [ ] in path:
+system/login/user[name=='dai']/uid
+
+Elements and Attributes
+Hierarchical elements:
+"<wrapper>
+   <element>
+     <name>Dai</name>
+   </element>
+</wrapper>"
+XPath to retrieve name: element/name
+
+Element with an attribute:
+<wrapper>
+   <element name="Dai" />
+</wrapper>
+XPath to retrieve name: element/@name (use the @ to get the contents of an attribute)
+
+junos:changed is attached to nodes that have changed in the candidate configuration
+junos:group is attached to nodes that have been inherited from a configuration group
+
+
+
 
 
 ## **XML API & NETCONF**
